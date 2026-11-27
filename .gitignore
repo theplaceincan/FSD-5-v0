@@ -1,0 +1,69 @@
+# .gitignore — files git should never track.
+#
+# Rule of thumb for FSD-5: commit what a person WRITES (code, docs, tests,
+# config, small images for the docs). Never commit what a program GENERATES
+# (datasets, caches, trained weights, logs). Generated files are big, change
+# constantly, and can always be recreated from the code:
+#     python scripts/generate_dataset.py   -> data/
+#     python scripts/train.py              -> runs/
+
+# ---------------------------------------------------------------- generated
+# Datasets (~1 GB each) and their training caches (~2 GB each).
+data/
+# Training runs: checkpoints and logs.
+runs/
+# Model weights anywhere else (e.g. copied for testing).
+*.pt
+*.pth
+# Dataset files anywhere else (e.g. a dataset written with --out somewhere outside data/),
+# including half-written episodes left behind by an interrupted run (*.tmp.npz).
+*.npz
+*.npy
+# Logs.
+*.log
+# Raw memory-mapped cache files, wherever they end up.
+*.u8
+*.u8.tmp
+# Ad-hoc screenshots and recordings. Images used by the docs live in docs/img/,
+# which is NOT ignored (the "!" re-includes it).
+*.png
+*.gif
+*.mp4
+!docs/img/*.png
+!docs/img/*.gif
+
+# ------------------------------------------------------------------- python
+# Compiled bytecode, created automatically when modules are imported.
+__pycache__/
+*.py[cod]
+# Packaging metadata from `pip install -e .`, plus build output.
+*.egg-info/
+build/
+dist/
+# Virtual environments.
+.venv/
+venv/
+env/
+# Tool caches.
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+# Jupyter notebook autosaves.
+.ipynb_checkpoints/
+
+# --------------------------------------------------------- editors and OS
+.vscode/
+.idea/
+# Claude Code's per-machine settings (personal permissions; may hold local paths).
+.claude/settings.local.json
+*.swp
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# ------------------------------------------------------------------ secrets
+# Never commit credentials (none are used yet; this is a safety net).
+.env
+*.key

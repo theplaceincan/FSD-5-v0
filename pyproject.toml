@@ -1,0 +1,21 @@
+[project]
+name = "fsd5"
+version = "0.1.0"
+description = "FSD-5: a from-scratch, camera-based self-driving stack and simulator"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26", "pygame-ce>=2.4"]
+
+[project.optional-dependencies]
+learn = ["torch>=2.2"]
+dev = ["pytest>=8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["fsd5*"]
